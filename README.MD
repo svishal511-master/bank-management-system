@@ -59,27 +59,32 @@ pip install flask mysql-connector-python
 
 ### 1. Start the backend
 
-Run the Flask server:
+Run the Flask server from the project folder:
 
 ```bash
 python app.py
 ```
 
-The backend will run on:
+The app will serve the frontend directly at:
 
 - http://127.0.0.1:5000
 
-### 2. Start the frontend
+### 2. Open the app in a browser
 
-Open the frontend using a simple Python HTTP server:
+Open this URL after starting the server:
+
+- http://127.0.0.1:5000
+
+### Optional environment variables
+
+If you want to avoid hardcoding your database credentials, set these before running the app:
 
 ```bash
-python -m http.server 8000
+set DB_HOST=localhost
+set DB_USER=root
+set DB_PASSWORD=your_password
+set DB_NAME=bank_system
 ```
-
-Then open:
-
-- http://localhost:8000
 
 ## Features Implemented
 
