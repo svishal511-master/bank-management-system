@@ -16,6 +16,26 @@ function formatCurrency(value) {
   }).format(value);
 }
 
+function validateAccountNumber(value) {
+  if (!value || value <= 0) {
+    throw new Error('Account number must be greater than 0');
+  }
+}
+
+function validatePin(value) {
+  const pin = String(value).trim();
+  if (!pin || !/^\d{4}$/.test(pin)) {
+    throw new Error('PIN must be exactly 4 digits');
+  }
+}
+
+function validateAmount(value) {
+  const amount = Number(value);
+  if (!value || Number.isNaN(amount) || amount <= 0) {
+    throw new Error('Amount must be greater than 0');
+  }
+}
+
 function setMessage(elementId, text, isError = false) {
   const el = document.getElementById(elementId);
   if (!el) return;
@@ -44,15 +64,25 @@ document.getElementById('createForm').addEventListener('submit', async (event) =
   event.preventDefault();
 
   try {
+    validateAccountNumber(document.getElementById('createAccountNo').value);
+    validatePin(document.getElementById('createPin').value);
+    validateAmount(document.getElementById('createAmount').value);
+
+    const name = document.getElementById('createName').value.trim();
+    if (!name) {
+      throw new Error('Name is required');
+    }
+
     const payload = {
       account_no: document.getElementById('createAccountNo').value,
-      name: document.getElementById('createName').value,
+      name,
       pin: document.getElementById('createPin').value,
       amount: document.getElementById('createAmount').value
     };
 
     const result = await apiRequest('/api/create-account', payload);
     setMessage('createMessage', result.message);
+    event.target.reset();
   } catch (error) {
     setMessage('createMessage', error.message, true);
   }
@@ -62,6 +92,9 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
   event.preventDefault();
 
   try {
+    validateAccountNumber(document.getElementById('loginAccountNo').value);
+    validatePin(document.getElementById('loginPin').value);
+
     const payload = {
       account_no: document.getElementById('loginAccountNo').value,
       pin: document.getElementById('loginPin').value
@@ -77,6 +110,7 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
     document.getElementById('logoutBtn').hidden = false;
 
     setMessage('loginMessage', 'Login successful');
+    event.target.reset();
   } catch (error) {
     setMessage('loginMessage', error.message, true);
   }
@@ -99,6 +133,8 @@ document.getElementById('depositForm').addEventListener('submit', async (event) 
   }
 
   try {
+    validateAmount(document.getElementById('depositAmount').value);
+
     const payload = {
       account_no: loggedInAccount.account_no,
       amount: document.getElementById('depositAmount').value
@@ -111,6 +147,7 @@ document.getElementById('depositForm').addEventListener('submit', async (event) 
     loggedInAccount = accountData.account;
     document.getElementById('currentBalance').textContent = formatCurrency(loggedInAccount.balance);
     document.getElementById('balanceView').value = formatCurrency(loggedInAccount.balance);
+    event.target.reset();
   } catch (error) {
     setMessage('depositMessage', error.message, true);
   }
@@ -125,6 +162,8 @@ document.getElementById('withdrawForm').addEventListener('submit', async (event)
   }
 
   try {
+    validateAmount(document.getElementById('withdrawAmount').value);
+
     const payload = {
       account_no: loggedInAccount.account_no,
       amount: document.getElementById('withdrawAmount').value
@@ -137,6 +176,7 @@ document.getElementById('withdrawForm').addEventListener('submit', async (event)
     loggedInAccount = accountData.account;
     document.getElementById('currentBalance').textContent = formatCurrency(loggedInAccount.balance);
     document.getElementById('balanceView').value = formatCurrency(loggedInAccount.balance);
+    event.target.reset();
   } catch (error) {
     setMessage('withdrawMessage', error.message, true);
   }
