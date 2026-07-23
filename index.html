@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-card">
+        <div>
+          <p class="eyebrow">Secure Banking Portal</p>
+          <h1>Bank Management System</h1>
+          <p class="hero-text">
+            Create an account, log in securely, and handle deposits, withdrawals,
+            and balance checks from one clean dashboard.
+          </p>
+        </div>
+      </header>
+
+      <main class="grid-layout">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Create Account</h2>
+          </div>
+          <form id="createForm" class="bank-form">
+            <label>
+              Account Number
+              <input id="createAccountNo" type="number" placeholder="Enter account number" required />
+            </label>
+            <label>
+              Name
+              <input id="createName" type="text" placeholder="Enter full name" required />
+            </label>
+            <label>
+              4 Digit PIN
+              <input id="createPin" type="password" maxlength="4" placeholder="Create PIN" required />
+            </label>
+            <label>
+              Initial Deposit
+              <input id="createAmount" type="number" step="0.01" placeholder="Initial balance" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+            <p id="createMessage" class="message"></p>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Login</h2>
+          </div>
+          <form id="loginForm" class="bank-form">
+            <label>
+              Account Number
+              <input id="loginAccountNo" type="number" placeholder="Enter account number" required />
+            </label>
+            <label>
+              PIN
+              <input id="loginPin" type="password" maxlength="4" placeholder="Enter your PIN" required />
+            </label>
+            <button type="submit" class="btn btn-secondary">Login</button>
+            <p id="loginMessage" class="message"></p>
+          </form>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-header">
+            <h2>Account Dashboard</h2>
+          </div>
+
+          <div class="account-summary">
+            <div class="summary-card">
+              <span>Account Owner</span>
+              <strong id="ownerName">--</strong>
+            </div>
+            <div class="summary-card">
+              <span>Current Balance</span>
+              <strong id="currentBalance">₹ 0.00</strong>
+            </div>
+            <div class="summary-card">
+              <span>Account Number</span>
+              <strong id="displayAccountNo">--</strong>
+            </div>
+          </div>
+
+          <div class="action-grid">
+            <form id="depositForm" class="mini-form">
+              <label>
+                Deposit Amount
+                <input id="depositAmount" type="number" step="0.01" placeholder="₹ amount" required />
+              </label>
+              <button type="submit" class="btn btn-primary">Deposit</button>
+              <p id="depositMessage" class="message"></p>
+            </form>
+
+            <form id="withdrawForm" class="mini-form">
+              <label>
+                Withdraw Amount
+                <input id="withdrawAmount" type="number" step="0.01" placeholder="₹ amount" required />
+              </label>
+              <button type="submit" class="btn btn-danger">Withdraw</button>
+              <p id="withdrawMessage" class="message"></p>
+            </form>
+
+            <form id="detailsForm" class="mini-form">
+              <label>
+                Check balance
+                <input id="balanceView" type="text" value="₹ 0.00" readonly />
+              </label>
+              <button type="submit" class="btn btn-secondary">View Details</button>
+              <p id="detailsMessage" class="message"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
