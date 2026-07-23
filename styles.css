@@ -80,6 +80,17 @@ h2 {
   margin-bottom: 18px;
 }
 
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logout-btn {
+  min-width: 120px;
+}
+
 .bank-form,
 .mini-form {
   display: flex;

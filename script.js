@@ -1,5 +1,14 @@
 let loggedInAccount = null;
 
+function resetDashboard() {
+  loggedInAccount = null;
+  document.getElementById('ownerName').textContent = '--';
+  document.getElementById('currentBalance').textContent = '₹ 0.00';
+  document.getElementById('displayAccountNo').textContent = '--';
+  document.getElementById('balanceView').value = '₹ 0.00';
+  document.getElementById('logoutBtn').hidden = true;
+}
+
 function formatCurrency(value) {
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -65,11 +74,20 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
     document.getElementById('displayAccountNo').textContent = loggedInAccount.account_no;
     document.getElementById('currentBalance').textContent = formatCurrency(loggedInAccount.balance);
     document.getElementById('balanceView').value = formatCurrency(loggedInAccount.balance);
+    document.getElementById('logoutBtn').hidden = false;
 
     setMessage('loginMessage', 'Login successful');
   } catch (error) {
     setMessage('loginMessage', error.message, true);
   }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  resetDashboard();
+  setMessage('loginMessage', 'Logged out successfully');
+  setMessage('detailsMessage', '');
+  setMessage('depositMessage', '');
+  setMessage('withdrawMessage', '');
 });
 
 document.getElementById('depositForm').addEventListener('submit', async (event) => {
